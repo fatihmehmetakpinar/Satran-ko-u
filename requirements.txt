@@ -1,0 +1,7 @@
+PyQt5>=5.15
+opencv-python>=4.8
+numpy>=1.24
+python-chess>=1.10
+requests>=2.31
+mss>=9.0
+pywin32>=306; sys_platform == "win32"
