@@ -41,6 +41,7 @@ python chess_overlay_bot.py
 
 ```text
 .
+├── stockfish              # Satranç motoru (sizin kumanız lazım)
 ├── chess_overlay_bot.py   # Uygulama giriş noktası
 ├── gui.py                 # PyQt5 ana arayüzü, şeffaf ok/rozet katmanı ve Koç HUD
 ├── core.py                # Tahta görüntüsü -> takip -> analiz çekirdek hattı ve ayar yönetimi
