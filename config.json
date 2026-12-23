@@ -1,0 +1,13 @@
+{
+    "TARGET_WINDOW_KEYWORD": "Chrome",
+    "STOCKFISH_PATH": "stockfish/stockfish.exe",
+    "STOCKFISH_TIME_LIMIT": 0.18,
+    "STOCKFISH_DEPTH_LIMIT": 16,
+    "AUTO_DOWNLOAD_STOCKFISH": true,
+    "MY_COLOR": "both",
+    "ONLY_MY_TURN": true,
+    "SHOW_MOVE_BADGE": true,
+    "SHOW_COACH_HUD": true,
+    "SCAN_INTERVAL_MS": 120,
+    "MANUAL_BOARD_REL": null
+}
