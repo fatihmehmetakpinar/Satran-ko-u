@@ -1,0 +1,10 @@
+- Teslim ederken veya başka bilgisayara atarken .venv klasörünü kesinlikle sil. Silmezsen eski bilgisayardaki python.exe yolunu arayıp "Sistem belirtilen yolu bulamıyor" hatası veriyor. Karşı tarafta run.bat kendi kuruyor.
+- Projeyi exe yapmıyoruz, son hali bu. Erken teslim edeceğiz, run.bat ile açıp göstereceğiz.
+- Uygulamaya iki kere üst üste tıklama, arkada iki tane Stockfish açılıp kasıyor.
+- Sunumda F'nin laptopundan açacağız (Win10 + Stockfish hazır inik, Win11'de risk almayalım).
+- İnternet gerekirse telefondan paylaşırız ama normalde Stockfish inik olduğu için çevrimdışı da açılır.
+- Başka PC'de Stockfish çalışmazsa (işlemci eski / AVX2 yoksa) stockfish klasörünün içini boşaltıp internetle aç, AUTO_DOWNLOAD_STOCKFISH uyumlu olanı kendisi indirsin.
+- Sunumda kalibrasyon göstereceksek mutlaka sıfır maçtan (başlangıç dizilişinde) yap, tahtada oynanmış taş varken kalibre etmiyor. Normal oynarken tekrar kalibre etmeye gerek yok, templates/kullanici hazır duruyor.
+- Kalibre et butonuna basarken fare imlecini tahtanın üstünden çek, yoksa imleci taş sanıp "0 dolu kare eksik, 1 fazla" hatası veriyor.
+- Sunumda taş oynarken fareyle tutup 1 saniyeden fazla havada bekletme (SETTLE = 1.0 doluyor ve eksik taşla resync yapıyor), tıkla-tıkla oyna ya da hızlı bırak.
+- Sayfada küçük önizleme/analiz tahtası açıksa otomatik bulucu bazen onu seçebiliyor (347px gibi), tarayıcıyı tam ekran yap ya da elle seç.
