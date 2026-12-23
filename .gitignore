@@ -1,0 +1,22 @@
+# Sanal ortamlar
+.venv/
+venv/
+env/
+
+# Stockfish motor dosyaları (AUTO_DOWNLOAD_STOCKFISH açıksa otomatik indirilir)
+stockfish/
+
+# Python önbellek ve derleme dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+*.spec
+
+# IDE ve işletim sistemi dosyaları
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
