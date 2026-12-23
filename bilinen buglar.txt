@@ -1,0 +1,13 @@
+- core.py en üstte kullanılmayan win32inetcon importu kalmış (PyCharm atmış), çalışıyor diye dokunmadık.
+- core.py içindeki DEFAULT_CONFIG ile config.json ayarları (ONLY_MY_TURN, SHOW_COACH_HUD) biraz farklı kalmış ama config.json okunduğu için sorun yapmıyor.
+- Oyun bitiş ekranında tahta gidip gelince loga arka arkaya "Yeni oyun algılandı" yazabiliyor.
+- engine_mgr.py içinde internet yokken 3 farklı Stockfish linkini tek tek deneyip loga hata basıyor.
+- MoveSuggestion sınıfındaki human_prob, hybrid_score alanları eski Maia denemesinden kalma, şimdilik boş duruyor.
+- gui.py'de "Tahtayı elle seç" butonunda 350ms gizleme ve Qt.Tool yüzünden bazen odak kayabiliyor; seçilen alanı refine_selection kendisi hizalayıp boyutunu biraz değiştirebiliyor.
+- gui.py biraz sade kaldı (derinlik/ms ayar kutusu eklemedik, çalışan kodu bozmamak için bıraktık).
+- Rozet içindeki semboller Segoe UI fontu yüzünden yuvarlağın içinde hafif kayık durabiliyor.
+- tactics_analyzer.py'da tricky açıklamasında "hamele" diye yazım hatası kalmış.
+- tactics_analyzer.py'da bedava taş alırken (ör. fxe5) arkada başka bir taş saldırı altındaysa feda sanıp bazen yanlışlıkla BRILLIANT verebiliyor.
+- tracker.py'da piyon terfi menüsü açılınca 1 saniye sonra resync yapabiliyor.
+- vision.py içinde draw_debug fonksiyonu var ama arayüzde butonu yok, sadece test ederken kullandık.
+- winutil.py Win11'de bazı bilgisayarlarda donanım hızlandırma yüzünden doğrudan PrintWindow çekemeyip mss'e düşüyor veya hafif kayma yapabiliyor.
