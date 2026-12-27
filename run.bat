@@ -17,8 +17,8 @@ if not exist ".venv\Scripts\python.exe" (
 
 if not exist ".venv\.kurulu" (
     echo Gerekli paketler kuruluyor. Ilk calistirmada birkac dakika surebilir...
-    ".venv\Scripts\python.exe" -m pip install --upgrade pip
-    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+    ".venv\Scripts\python.exe" -m pip install --no-cache-dir --upgrade pip
+    ".venv\Scripts\python.exe" -m pip install --no-cache-dir -r requirements.txt
     if errorlevel 1 goto fail
     echo ok> ".venv\.kurulu"
 )
