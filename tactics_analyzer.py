@@ -770,10 +770,12 @@ def classify_and_explain_move(
         else 0.0
     )
     is_tricky_trap = (
-            trap_gap >= 12.0
-            and delta_win <= 10.5
-            and 30.0 <= win_after <= 75.0
-            and _has_tricky_tactical_hook(board_before, move)
+            win_after_opp_second is not None
+        and 5.5 < delta_win <= 22.0         
+        and trap_gap >= 15.0                 
+        and win_after_opp_second >= 65.0    
+        and not allowed_mate                 
+        and _has_tricky_tactical_hook(board_before, move)
     )
 
     if allowed_mate:
@@ -785,8 +787,6 @@ def classify_and_explain_move(
             cat_key = "brilliant"
         elif second_best_win is not None and (win_after - second_best_win) >= 14.0 and win_after >= 45.0:
             cat_key = "great"
-        elif is_tricky_trap:
-            cat_key = "tricky"
         elif is_best:
             cat_key = "best"
         else:
@@ -799,6 +799,8 @@ def classify_and_explain_move(
         cat_key = "excellent"
     elif delta_win <= 5.5:
         cat_key = "good"
+    elif is_tricky_trap:
+        cat_key = "tricky"
     elif win_before >= 78.0 and 42.0 <= win_after <= 60.0:
         cat_key = "missed_win"
     elif delta_win <= 10.5:
