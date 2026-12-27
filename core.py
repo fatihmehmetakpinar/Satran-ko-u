@@ -176,6 +176,7 @@ class Pipeline:
         self.last_user_analysis: Optional[DeepMoveAnalysis] = None
         self.last_result = Result()
         self.notes = []
+	self._force_reanalyze = False
 
     def reset(self):
         self.tracker.reset()
@@ -192,6 +193,15 @@ class Pipeline:
         self.tracker.flip_turn()
         self._accepted = None
         self._cache_key = None
+    
+    def rescan(self):
+    	self.recognizer._cache.clear()
+    	self._last_raw = None
+    	self._stable = 0
+    	self._accepted = None
+    	self._cache_key = None
+    	self._last_analyzed_move_key = None
+    	self._force_reanalyze = True
 
     def invalidate(self):
         self._accepted = None
@@ -283,7 +293,8 @@ class Pipeline:
         res.fen, res.turn, res.changed = board.fen(), board.turn, True
 
         # Yeni hamle(ler) oynandıysa Stockfish ile sınıflandır ve koç açıklaması üret
-        if track == "move" and self.engine is not None:
+        if (track == "move" or self._force_reanalyze) and self.engine is not None:
+    	    self._force_reanalyze = False
             steps = self.tracker.last_step_moves
             if not steps and self.tracker.last_board_before is not None and self.tracker.last_move is not None:
                 steps = [(self.tracker.last_board_before, self.tracker.last_move)]
