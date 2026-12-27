@@ -218,6 +218,9 @@ class AnalysisWorker(QThread):
             elif name == "invalidate":
                 pipe.invalidate()
                 self._last_key = None
+	    elif name == "rescan":
+    		pipe.rescan()
+    		self._last_key = None
             elif name == "manual":
                 self._manual = self._parse_rel(args[0])
                 self._manual_refine = self._manual is not None
@@ -889,6 +892,16 @@ class ControlWindow(QtWidgets.QWidget):
         lay_win.addWidget(b_auto, 1, 1)
         lay_win.addWidget(b_cal, 1, 2)
 
+	b_rescan = QtWidgets.QPushButton("Tekrar tara")
+	b_rescan.clicked.connect(self.rescan_board)
+	lay_win.addWidget(b_rescan, 2, 2)
+
+	self.lbl_board = QtWidgets.QLabel("Tahta: otomatik")
+	self.lbl_sets = QtWidgets.QLabel("")
+	self.lbl_sets.setStyleSheet("color:#666")
+	lay_win.addWidget(self.lbl_board, 3, 0, 1, 2)
+	lay_win.addWidget(self.lbl_sets, 3, 2)
+
         self.lbl_board = QtWidgets.QLabel("Tahta: otomatik")
         self.lbl_sets = QtWidgets.QLabel("")
         self.lbl_sets.setStyleSheet("color:#666")
@@ -1090,6 +1103,14 @@ class ControlWindow(QtWidgets.QWidget):
         )
         if ans == QtWidgets.QMessageBox.Yes:
             self.worker.command("calibrate")
+	
+    def rescan_board(self):
+   	 if not self._running:
+        	QtWidgets.QMessageBox.information(self, APP_TITLE, "Önce Başlat'a basın.")
+        	return
+    	self.worker.command("rescan")
+   	 self.on_log("Tahta ve son hamle tekrar taranıyor...")
+	```[cite: 1]	
 
     def on_calibrated(self, ok, msg):
         self.on_log(msg)
