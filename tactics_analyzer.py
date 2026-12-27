@@ -87,7 +87,7 @@ MOVE_CATEGORIES: Dict[str, Dict[str, str]] = {
     "excellent": {
         "title": "EXCELLENT (Mükemmel)",
         "short": "Excellent",
-        "symbol": "👍",
+        "symbol": "👌",
         "color": "#96bc4b",
         "bg": "#213314",
         "desc": "En iyi hamleye çok yakın, üstünlüğü koruyan güçlü tercih.",
