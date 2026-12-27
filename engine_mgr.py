@@ -438,6 +438,7 @@ class StockfishEngine:
 
         opponent_reply: Optional[chess.Move] = None
         mate_after: Optional[int] = None
+        win_after_opp_second: Optional[float] = None
 
         if move == best_move:
             win_after = best_sugg.win
@@ -455,12 +456,17 @@ class StockfishEngine:
                 cp_after = 0
                 mate_after = None
             else:
-                post_suggs = self.analyse(b_after, time_limit=time_limit, depth=max(10, depth - 2), multipv=1)
+                post_suggs = self.analyse(b_after, time_limit=time_limit, depth=max(10, depth - 2), multipv=2)
                 if post_suggs:
                     opp_best = post_suggs[0]
                     win_after = round(100.0 - opp_best.win, 2)
                     cp_after = -opp_best.cp if opp_best.cp is not None else None
                     mate_after = -opp_best.mate if opp_best.mate is not None else None
+                    
+                    # Rakip 2. en iyi hamleyi oynarsa hamleyi yapanın kazanma yüzdesi
+                    
+                    if len(post_suggs) > 1:
+                        win_after_opp_second = round(100.0 - post_suggs[1].win, 2)
                     try:
                         rep = chess.Move.from_uci(opp_best.uci)
                         if rep in b_after.legal_moves:
@@ -487,4 +493,5 @@ class StockfishEngine:
             opponent_reply=opponent_reply,
             is_played_move=True,
             is_user_move=is_user_move,
+            win_after_opp_second=win_after_opp_second,
         )
